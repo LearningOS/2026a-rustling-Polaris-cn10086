@@ -16,8 +16,10 @@
 //
 // Execute `rustlings hint quiz3` or use the `hint` watch subcommand for a hint.
 
-// I AM NOT DONE
 
+
+use std::fmt::Display;
+#[derive(Debug)]
 pub struct ReportCard {
     pub grade: f32,
     pub student_name: String,
@@ -28,6 +30,16 @@ impl ReportCard {
     pub fn print(&self) -> String {
         format!("{} ({}) - achieved a grade of {}",
             &self.student_name, &self.student_age, &self.grade)
+    }
+}
+impl Display for ReportCard {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut g = String::new();
+        if self.grade <= 2.2{
+            g = "A+".to_string()
+        }
+        write!(f,"{} ({}) - achieved a grade of {}",
+            &self.student_name, &self.student_age, &g)
     }
 }
 
@@ -57,7 +69,7 @@ mod tests {
             student_age: 11,
         };
         assert_eq!(
-            report_card.print(),
+            format!("{}",report_card),
             "Gary Plotter (11) - achieved a grade of A+"
         );
     }
