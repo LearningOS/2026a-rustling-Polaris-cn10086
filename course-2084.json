@@ -2,7 +2,7 @@
   "schema": 1,
   "courseId": 2084,
   "repository": "LearningOS/2026a-rustling-Polaris-cn10086",
-  "commit": "4fcbf44dfe18ca1c7d20352f38c95c8afbeeef79",
+  "commit": "2810354e24a20111b292c1fe3f5b6f6b647a6bb7",
   "score": 46,
   "totalScore": 110,
   "exercises": [
@@ -778,9 +778,9 @@
     }
   ],
   "student": "Polaris-cn10086",
-  "runId": "46694445007",
+  "runId": "46696278514",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
