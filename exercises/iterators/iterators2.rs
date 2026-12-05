@@ -6,16 +6,22 @@
 // Execute `rustlings hint iterators2` or use the `hint` watch subcommand for a
 // hint.
 
-// I AM NOT DONE
+
 
 // Step 1.
 // Complete the `capitalize_first` function.
 // "hello" -> "Hello"
-pub fn capitalize_first(input: &str) -> String {
+pub fn capitalize_first(input: &str) -> String {    
     let mut c = input.chars();
     match c.next() {
         None => String::new(),
-        Some(first) => ???,
+        Some(first) => {
+            let mut  f = first.to_uppercase().to_string();
+            for c in c {
+                f = f + &c.to_string();
+            }
+            f
+        },
     }
 }
 
@@ -24,7 +30,13 @@ pub fn capitalize_first(input: &str) -> String {
 // Return a vector of strings.
 // ["hello", "world"] -> ["Hello", "World"]
 pub fn capitalize_words_vector(words: &[&str]) -> Vec<String> {
-    vec![]
+    let mut v:Vec<String> = vec![];
+    for w in words {
+        let s = capitalize_first(w);
+        v.push(s);
+    }
+    v
+
 }
 
 // Step 3.
@@ -32,7 +44,14 @@ pub fn capitalize_words_vector(words: &[&str]) -> Vec<String> {
 // Return a single string.
 // ["hello", " ", "world"] -> "Hello World"
 pub fn capitalize_words_string(words: &[&str]) -> String {
-    String::new()
+    let mut r = String::new();
+    for w in words {
+        let s = capitalize_first(*w);
+        if !s.is_empty() {
+            r = r + &s;
+        }
+    }
+    r
 }
 
 #[cfg(test)]
