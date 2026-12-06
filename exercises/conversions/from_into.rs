@@ -40,10 +40,29 @@ impl Default for Person {
 // If while parsing the age, something goes wrong, then return the default of
 // Person Otherwise, then return an instantiated Person object with the results
 
-// I AM NOT DONE
+
 
 impl From<&str> for Person {
     fn from(s: &str) -> Person {
+        if s.is_empty() {
+            return Person::default();
+        }
+        let mut pairs= s.split(",");
+        let name = pairs.next().unwrap_or("");
+        if name.is_empty() {
+            return Person::default();
+        }
+        let age = match pairs.next() {
+            Some(num) => match num.parse::<usize>() {
+                Ok(num) => num,
+                Err(_) => return Person::default(),
+            },
+            None => return Person::default(),
+        };
+        if pairs.next().is_some() {
+            return Person::default();
+        }
+        Person{name:name.to_string(),age:age}
     }
 }
 
